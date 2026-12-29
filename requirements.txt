@@ -1,0 +1,10 @@
+streamlit
+pandas
+numpy
+scikit-learn
+shap
+joblib
+groq
+python-dotenv
+plotly
+requests

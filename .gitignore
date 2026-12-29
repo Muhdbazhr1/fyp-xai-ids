@@ -1,0 +1,6 @@
+.env
+venv/
+data/
+rf_model_v4.pkl
+
+vm_shared_recovered/_model_backups/
