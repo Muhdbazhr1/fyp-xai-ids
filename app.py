@@ -192,9 +192,22 @@ def append_alert_log(row):
 def save_alert_log(df):
     df.to_csv(ALERT_LOG_PATH, index=False)
 
+import os
+import requests
+
+MODEL_PATH = "rf_model_v4.pkl"
+MODEL_URL = "https://github.com/Muhdbazhr1/fyp-xai-ids/releases/download/v4-model/rf_model_v4.pkl"
+
 @st.cache_resource
 def load_model():
-    return joblib.load("rf_model_v4.pkl")
+    if not os.path.exists(MODEL_PATH):
+        with st.spinner("Downloading model (first run only)..."):
+            r = requests.get(MODEL_URL, stream=True, timeout=60)
+            r.raise_for_status()
+            with open(MODEL_PATH, "wb") as f:
+                for chunk in r.iter_content(chunk_size=8192):
+                    f.write(chunk)
+    return joblib.load(MODEL_PATH)
 
 model = load_model()
 explainer = shap.TreeExplainer(model)
